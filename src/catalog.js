@@ -28,10 +28,10 @@ export const products = {
     request:'Quero minicalendários com a marca da minha empresa para presentear clientes.'
   },
   placas:{
-    title:'Placas decorativas', image:'placas',
+    title:'Placas decorativas', image:'casamento',
     text:'Uma mensagem que une todo mundo deixa a foto do encontro ainda mais especial.',
     question:'Qual modelo você prefere?', options:['Com palito','Redonda','Recortada','Minha ideia'],
-    pictures:['placas','globo','bateria','casas'],
+    pictures:['casamento','globo','bateria','casas'],
     request:'Tenho interesse em placas decorativas.'
   },
   viagem:{
@@ -58,7 +58,7 @@ export const products = {
   }
 };
 export const gallery = [
-  ['placas','placas'],['cartoes','fidelidade'],['viagem','viagem'],
+  ['placas',products.placas.image],['cartoes','fidelidade'],['viagem','viagem'],
   ['minicalendarios','calendario'],['panfletos','panfletos'],['pet','pet']
 ];
 export const business = [

@@ -59,6 +59,7 @@ header{background:#fff;position:relative;z-index:2}
 .gallery h3{font-size:clamp(15px,4.1vw,21px);font-weight:585;padding:7px 1px 0}
 .gallery a>div{aspect-ratio:1.16}
 .gallery a:nth-child(1)>div{aspect-ratio:.88}
+.gallery a[href="#placas"] img{object-position:36% top}
 .gallery a:nth-child(2)>div{aspect-ratio:1.05}
 .gallery a:nth-child(4)>div{aspect-ratio:.955}
 .gallery a:nth-child(4){transform:translateY(-11%)}
