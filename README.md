@@ -8,7 +8,7 @@ O projeto usa React e Vite. Com Node.js 22 ou superior e npm, execute `npm ci` e
 
 ## Publicação e testes
 
-Execute `npm run build` e depois `node --test tests/*.test.mjs`. A Vercel executa os dois comandos e publica a pasta `dist/client`. As páginas usam rotas com hash e funcionam em hospedagem estática.
+Execute `npm run build` e depois `node --test tests/*.test.mjs`. A cada envio à branch `main`, o GitHub Actions executa os dois comandos e publica a pasta `dist/client` no GitHub Pages. As páginas usam rotas com hash e caminhos relativos para funcionar também em subpastas.
 
 Para gerar uma versão portátil com as fotos, fontes e código incorporados, execute `node scripts/standalone.mjs` após a compilação. Abra o arquivo `Lellume.html` no navegador. O WhatsApp precisa de internet.
 

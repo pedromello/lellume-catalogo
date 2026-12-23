@@ -4,7 +4,7 @@ import { routes, products, gallery, business, whatsapp } from './catalog';
 import '@fontsource-variable/fredoka';
 import '@fontsource-variable/nunito';
 
-const img = name => '/img/'+name+'.webp';
+const img = name => './img/'+name+'.webp';
 const target = id => '#'+id;
 const readRoute = () => location.hash.slice(1) || 'inicio';
 const valid = id => Object.hasOwn(products,id) || ['galeria','inicio','empresas'].includes(id);
@@ -16,7 +16,7 @@ function Whats({id,choice,qty,children,compact=false}) {
   </a>;
 }
 function Brand(){
-  return <a href="#inicio" className="brand" aria-label="Lellume, página inicial"><img src="/img/lellume.png" alt="Lellume" /></a>;
+  return <a href="#inicio" className="brand" aria-label="Lellume, página inicial"><img src="./img/lellume.png" alt="Lellume" /></a>;
 }
 function Header({id,back,choice,qty}){
   const menu=useRef(null);
@@ -41,7 +41,7 @@ function Home(){
     <section className="hero">
       <div className="heroInner wrap">
         <div className="pitch">
-          <h1>Sua geladeira<br/>virou <span className="marked">álbum.<img className="underline" src="/img/sublinhado.png" alt=""/><img className="rays" src="/img/raios.png" alt=""/></span></h1>
+          <h1>Sua geladeira<br/>virou <span className="marked">álbum.<img className="underline" src="./img/sublinhado.png" alt=""/><img className="rays" src="./img/raios.png" alt=""/></span></h1>
           <p>Transforme suas fotos favoritas<br/> em ímãs personalizados.</p>
           <a className="primary" href="#imas">Criar meus ímãs <ArrowRight weight="bold" size={23}/></a>
         </div>
@@ -60,7 +60,7 @@ function Home(){
           <CaretRight weight="bold" size={22}/>
         </a>)}
     </div>
-    <a className="other" href="#galeria"><img src="/img/ideia.png" alt=""/><span>Outros itens personalizados</span><ArrowRight weight="bold" size={21}/></a>
+    <a className="other" href="#galeria"><img src="./img/ideia.png" alt=""/><span>Outros itens personalizados</span><ArrowRight weight="bold" size={21}/></a>
     <section className="collection wrap" id="galeria">
       <h2>Um pouquinho do que fazemos</h2>
       <div className="gallery">{gallery.map(([key,photo])=>

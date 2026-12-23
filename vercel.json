@@ -1,5 +1,0 @@
-{
-  "framework": "vite",
-  "outputDirectory": "dist/client",
-  "buildCommand": "npm run build && node --test tests/*.test.mjs"
-}
