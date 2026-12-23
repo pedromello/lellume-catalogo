@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { deliveryText, maskCep, price, quote, transit, validCep } from './frete.js';
 import { estimate, expiresAt } from './tabela.js';
+import { isMagnet } from './precos.js';
 
 const endpoint=import.meta.env.VITE_FRETE_URL;
 const messages={
@@ -21,7 +22,7 @@ export function useShipping(product,choice,qty){
   const [selected,pick]=useState(0);
   const valid=validCep(cep);
   const key=JSON.stringify([product,choice,qty,cep,attempt]);
-  const enabled=['imas','pet','viagem','frases'].includes(product);
+  const enabled=isMagnet(product);
   const [expired,setExpired]=useState(()=>Date.now()>=expiresAt);
   useEffect(()=>{
     if(!enabled || endpoint || expired) return;

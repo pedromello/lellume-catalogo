@@ -34,7 +34,9 @@ test('falhas, limites e resposta vazia não geram preço',async t=>{
 });
 test('mensagem diferencia estimativa, consulta manual e pedido sem CEP',()=>{
   const message=(qty,shipping)=>new URL(whatsapp('imas',null,qty,shipping)).searchParams.get('text');
-  assert.match(message('10',deliveryText('01018-020',offer)),/01018-020 via Correios PAC por R\$\s23,45 \(3 dias úteis após a postagem\)/);
+  const order=message('10',deliveryText('01018-020',offer));
+  assert.match(order,/via Correios PAC no CEP 01018-020 \(previsão de 3 dias úteis após a postagem\)/);
+  assert.doesNotMatch(order,/R\$|valor|23,45|80,00/);
   assert.match(message(null,deliveryText('01018-020')),/Ainda não decidi[\s\S]*consultar o frete para o CEP 01018-020/);
   assert.doesNotMatch(message('20'),/CEP|frete/);
 });

@@ -2,6 +2,8 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, CaretRight, CheckCircle, List, X, WhatsappLogo, Plus, Minus } from './vendor/index.js';
 import { routes, products, gallery, business, whatsapp } from './catalog';
 import { Shipping, useShipping } from './Shipping';
+import { isMagnet, magnetOrder, minimum, retail, wholesale } from './precos.js';
+import { price } from './frete.js';
 import '@fontsource-variable/fredoka';
 import '@fontsource-variable/nunito';
 
@@ -100,8 +102,27 @@ function Companies(){
     <Invite biz/>
   </div>
 }
-function Quantity({qty,setQty}){
+function MagnetPrices({order}){
+  return <div className="tiers" role="group" aria-label="Preços por quantidade">
+    <div aria-current={order && !order.bulk ? 'true' : undefined}>
+      <span>De 1 a {minimum-1} ímãs</span>
+      <span><strong>{price(retail)}</strong> cada</span>
+    </div>
+    <div aria-current={order?.bulk ? 'true' : undefined}>
+      <span>
+        <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 3h10l10 10-9 9L2 11Z" fill="#ffcb47" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"/>
+          <circle cx="7.5" cy="8" r="1.8" fill="currentColor"/>
+        </svg>
+        A partir de {minimum}
+      </span>
+      <span><strong>{price(wholesale)}</strong> cada</span>
+    </div>
+  </div>;
+}
+function Quantity({qty,setQty,magnet}){
   const undecided = qty === null;
+  const presets = magnet ? ['10',String(minimum),'20','50','100'] : ['10','20','50','100'];
   return <div className="quantity">
     <label htmlFor="qty">Quantidade <small>Opcional</small></label>
     <div className="stepper">
@@ -114,7 +135,7 @@ function Quantity({qty,setQty}){
         onClick={()=>setQty(String(Number(qty)+1))}><Plus size={18}/></button>
     </div>
     <div role="group" aria-label="Quantidades sugeridas" className="presets">
-      {['10','20','50','100'].map(n=>
+      {presets.map(n=>
         <button key={n} type="button" aria-pressed={qty===n}
           onClick={()=>setQty(n)}>{n}</button>)}
       <button className="undecided" type="button" aria-pressed={undecided}
@@ -126,6 +147,9 @@ function Quantity({qty,setQty}){
 }
 function Product({id,choice,setChoice,qty,setQty,shipping}){
   const item=products[id];
+  const magnet=isMagnet(id);
+  const order=magnet ? magnetOrder(qty) : null;
+  const delivery=shipping.offers[shipping.selectedIndex];
   const photo=item.pictures?.[item.options.indexOf(choice)] || item.image;
   return <article className="product">
     <h1>{item.title}</h1>
@@ -135,13 +159,27 @@ function Product({id,choice,setChoice,qty,setQty,shipping}){
     </div>
     <div className="config">
       <p>{item.text}</p>
+      {magnet && <MagnetPrices order={order}/>}
       {item.options && <fieldset><legend>{item.question}</legend>
         <div className="choices">{item.options.map(option=><button key={option}
           aria-pressed={choice===option} onClick={()=>setChoice(option)}>
           {choice===option && <CheckCircle size={20} weight="fill"/>}{option}</button>)}</div>
       </fieldset>}
-      <Quantity qty={qty} setQty={setQty}/>
+      <Quantity qty={qty} setQty={setQty} magnet={magnet}/>
+      {magnet && <div role="status" aria-atomic="true">
+        {order && <div className="orderLine">
+          <span>{order.count} {order.count===1?'ímã':'ímãs'} × {price(order.unit)}</span>
+          <strong>{price(order.subtotal)}</strong>
+        </div>}
+      </div>}
+      {order?.cheaperBundle &&
+        <button className="bundle" onClick={()=>setQty(String(minimum))}>
+          Leve {minimum} por {price(minimum*wholesale)} e pague menos <ArrowRight size={18} weight="bold"/>
+        </button>}
       <Shipping {...shipping}/>
+      {order && delivery && <div className="orderLine total" role="status">
+        <span>Total com {delivery.service}</span><strong>{price(order.subtotal+delivery.cents)}</strong>
+      </div>}
       <Whats id={id} choice={choice} qty={qty}>Pedir pelo WhatsApp</Whats>
     </div>
   </article>;

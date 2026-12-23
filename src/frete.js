@@ -10,8 +10,8 @@ export const transit = (days,minDays) => minDays && minDays<days
 export function deliveryText(cep,offer) {
   if(!validCep(cep)) return null;
   if(!offer) return 'Pode consultar o frete para o CEP '+cep+'?';
-  return 'Frete estimado para '+cep+' via '+offer.service+' por '+price(offer.cents)+
-    ' ('+transit(offer.days,offer.minDays)+' após a postagem). Pode confirmar?';
+  return 'Prefiro receber via '+offer.service+' no CEP '+cep+
+    ' (previsão de '+transit(offer.days,offer.minDays)+' após a postagem).';
 }
 
 export async function quote(url, order, signal) {

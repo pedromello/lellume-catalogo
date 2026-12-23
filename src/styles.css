@@ -87,6 +87,16 @@ legend,.quantity label{font-size:clamp(18px,4.85vw,23px);font-weight:585;padding
 .quantity{margin:20px 0}
 .quantity label{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
 .quantity small{font:600 14px "Nunito Variable",sans-serif;color:#705e72}
+.tiers{display:grid;grid-template-columns:1fr 1fr;border-radius:15px;background:#faf5fe}
+.tiers>div{padding:11px 2px;display:grid;justify-items:center;gap:2px;border-radius:15px;font-weight:750;font-size:clamp(14px,3.7vw,16px)}
+.tiers>div:last-child{background:var(--lav)}
+.tiers>div[aria-current]{box-shadow:inset 0 0 0 2px var(--purple)}
+.tiers span{display:flex;align-items:center;gap:5px}
+.tiers strong,.orderLine strong{font:610 clamp(21px,5.7vw,26px)/1.2 var(--head);color:var(--purple);white-space:nowrap}
+.orderLine{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;font-weight:800}
+.orderLine.total{margin-bottom:16px;padding-top:15px;border-top:1px solid var(--line)}
+.bundle{background:var(--cream);margin:10px 0 0;width:100%;padding:6px 10px;border-radius:12px;gap:6px;font-size:15px;font-weight:800}
+.bundle:hover{text-decoration:underline}
 .shipping{margin:20px 0}
 .shipping>label{display:flex;align-items:center;gap:7px;color:var(--purple);font:585 clamp(18px,4.85vw,23px)/1.15 var(--head)}
 .cepRow{display:grid;grid-template-columns:1fr auto;gap:9px;margin-top:10px}
@@ -117,6 +127,7 @@ legend,.quantity label{font-size:clamp(18px,4.85vw,23px);font-weight:585;padding
 .stepper input::placeholder{font-size:16px;font-weight:600;color:#705e72}
 .stepper button:disabled{opacity:.38;cursor:default}
 .presets{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:10px}
+.presets:has(button:nth-child(6)){grid-template-columns:repeat(5,1fr);column-gap:clamp(5px,2vw,9px)}
 .presets button{border:1px solid var(--line);border-radius:12px;background:#faf5fe;font-weight:800;font-size:17px}
 .presets .undecided{grid-column:1/-1;gap:7px;background:white;font-size:16px;font-weight:750}
 .presets button[aria-pressed=true]{border-color:var(--purple);background:var(--lav);box-shadow:inset 0 0 0 1px var(--purple)}

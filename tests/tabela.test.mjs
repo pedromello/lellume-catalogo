@@ -26,7 +26,7 @@ test('prazos, peso e seguro seguem as duas modalidades de Belo Horizonte',()=>{
       {service:'PAC',minDays:row[2],days:row[3],cents:row[4+band]+extra},
       {service:'SEDEX',minDays:row[8],days:row[9],cents:row[10+band]+extra}
     ]);
-    assert.match(deliveryText('30130-010',result.offers[1]),/SEDEX por R\$.*dias úteis após a postagem/);
+    assert.match(deliveryText('30130-010',result.offers[1]),/SEDEX no CEP 30130-010.*dias úteis após a postagem/);
   }
 });
 test('CEP com zero, lote sem cobertura e tabela vencida',()=>{

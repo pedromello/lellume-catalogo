@@ -1,3 +1,5 @@
+import { isMagnet } from './precos.js';
+
 export const phone = '5533997111363';
 export const routes = [
   ['imas','Ímãs personalizados'],['minicalendarios','Minicalendários'],
@@ -93,7 +95,9 @@ export function whatsapp(key, choice, count, delivery) {
     if(count && key!=='imas' && key!=='pet') parts.push('Quantidade: '+count+'.');
     parts.push(count === null
       ? 'Ainda não decidi a quantidade. Você pode me ajudar com as opções e os valores?'
-      : 'Você pode me informar o valor e o prazo de produção?');
+      : count && isMagnet(key)
+        ? 'Qual é o prazo de produção?'
+        : 'Você pode me informar o valor e o prazo de produção?');
     if(delivery) parts.push(delivery);
   }
   return 'https://wa.me/'+phone+'?text='+encodeURIComponent(parts.join('\n'));

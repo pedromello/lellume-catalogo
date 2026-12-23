@@ -1,4 +1,5 @@
 import table from './tarifas.json' with {type:'json'};
+import { magnetOrder } from './precos.js';
 
 // A tabela vale até o fim do 30º dia após a geração, no horário de Brasília.
 export const expiresAt=Date.parse(table.date+'T00:00:00-03:00')+31*86400000;
@@ -15,7 +16,7 @@ export function estimate(cep, quantity, now=Date.now()){
   // supera a cubagem para os tamanhos de embalagem adotados.
   const grams=quantity*15+(quantity<=20?50:quantity<=50?80:120);
   const band=[300,500,1000,2000].findIndex(max=>grams<=max);
-  const declared=quantity*(quantity<12?800:417);
+  const declared=magnetOrder(quantity).subtotal;
   // Aproximação conferida na calculadora para PAC e SEDEX, em centavos.
   const insurance=Math.round(Math.max(0,declared-2563)/100);
   const offers=['PAC','SEDEX'].map((service,i)=>{
