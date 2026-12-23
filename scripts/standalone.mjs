@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+const path='dist/client/';
+const read=(name)=>fs.readFileSync(path+name,'utf8');
+const data=(name,type)=>'data:'+type+';base64,'+fs.readFileSync(path+name).toString('base64');
+const assets=fs.readdirSync(path+'assets');
+const css=read('assets/'+assets.find(f=>f.endsWith('.css'))).replace(/url\(\/?(assets\/[^)]+\.woff2)\)/g,(_,name)=>'url('+data(name,'font/woff2')+')');
+let js=read('assets/'+assets.find(f=>f.endsWith('.js')));
+const images=Object.fromEntries(fs.readdirSync(path+'img').map(n=>[n,data('img/'+n,'image/'+n.split('.').pop())]));
+js=js.replace(/"\/img\/"\+(\w+)\+"\.webp"/g,'pictures[$1+".webp"]').replace(/"\/img\/([a-z]+\.png)"/g,'pictures["$1"]').replace(/<\/script/gi,'<\\/script');
+if(js.includes('/img/'))throw Error('Imagem externa');
+const html=read('index.html').replace(/<script[^>]*src=.*?<\/script>/,'').replace(/<link rel="stylesheet"[^>]+>/,()=>'<style>'+css+'</style>').replace('/img/ideia.png',images['ideia.png']).replace('</body>',()=>'<script type="module">const pictures='+JSON.stringify(images)+';'+js+'</script></body>');
+fs.writeFileSync('Lellume.html',html);
+console.log(html.length);

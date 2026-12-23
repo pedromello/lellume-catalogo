@@ -1,0 +1,17 @@
+/node_modules/
+/dist/
+/.vercel/
+/.env*
+/qa/
+/AGENTS.md
+/design-qa.md
+/comparar.html
+/Lellume.html
+/*.zip
+/scripts/check-preview.mjs
+/public/img/acabamentos.webp
+/public/img/frase.webp
+/public/img/megafone.webp
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,9 @@
+export { ArrowLeft } from "./dist/csr/ArrowLeft.es.js";
+export { ArrowRight } from "./dist/csr/ArrowRight.es.js";
+export { CaretRight } from "./dist/csr/CaretRight.es.js";
+export { CheckCircle } from "./dist/csr/CheckCircle.es.js";
+export { List } from "./dist/csr/List.es.js";
+export { X } from "./dist/csr/X.es.js";
+export { WhatsappLogo } from "./dist/csr/WhatsappLogo.es.js";
+export { Plus } from "./dist/csr/Plus.es.js";
+export { Minus } from "./dist/csr/Minus.es.js";
