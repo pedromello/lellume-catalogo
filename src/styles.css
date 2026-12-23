@@ -34,7 +34,7 @@ header{background:#fff;position:relative;z-index:2}
 .marked{display:inline-block;position:relative}
 .marked img{position:absolute;mix-blend-mode:multiply}
 .underline{top:101%;left:1%;width:96%;height:11%}
-.rays{top:17%;left:101%;width:22%}
+.rays{position:absolute;top:17%;left:96%;width:22%;color:#790b80}
 .pitch p{margin:18px 0;text-align:inherit;font-size:clamp(16px,4.65vw,23px);line-height:1.25;color:#752381;font-weight:675}
 .pitch .primary{width:fit-content;min-width:75%;margin:auto;gap:16px}
 .scene{position:relative;isolation:isolate}

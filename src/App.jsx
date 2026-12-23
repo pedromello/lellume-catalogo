@@ -41,7 +41,12 @@ function Home(){
     <section className="hero">
       <div className="heroInner wrap">
         <div className="pitch">
-          <h1>Sua geladeira<br/>virou <span className="marked">álbum.<img className="underline" src="./img/sublinhado.png" alt=""/><img className="rays" src="./img/raios.png" alt=""/></span></h1>
+          <h1>Sua geladeira<br/>virou <span className="marked">álbum.
+            <img className="underline" src="./img/sublinhado.png" alt=""/>
+            <svg className="rays" aria-hidden="true" viewBox="0 0 90 86" fill="none" stroke="currentColor" strokeWidth="10" strokeLinecap="round">
+              <path d="M27 32 40 13 M43 48 66 34 M53 71 76 74"/>
+            </svg>
+          </span></h1>
           <p>Transforme suas fotos favoritas<br/> em ímãs personalizados.</p>
           <a className="primary" href="#imas">Criar meus ímãs <ArrowRight weight="bold" size={23}/></a>
         </div>
