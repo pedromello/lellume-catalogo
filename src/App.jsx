@@ -1,6 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, CaretRight, CheckCircle, List, X, WhatsappLogo, Plus, Minus } from './vendor/index.js';
 import { routes, products, gallery, business, whatsapp } from './catalog';
+import { Shipping, useShipping } from './Shipping';
 import '@fontsource-variable/fredoka';
 import '@fontsource-variable/nunito';
 
@@ -8,8 +9,10 @@ const img = name => './img/'+name+'.webp';
 const target = id => '#'+id;
 const readRoute = () => location.hash.slice(1) || 'inicio';
 const valid = id => Object.hasOwn(products,id) || ['galeria','inicio','empresas'].includes(id);
+const Delivery = React.createContext(null);
 function Whats({id,choice,qty,children,compact=false}) {
-  const link=whatsapp(id,choice,qty);
+  const delivery=React.useContext(Delivery);
+  const link=whatsapp(id,choice,qty,delivery);
   return <a className={compact?'quick':'primary'} aria-label={compact?'Conversar no WhatsApp':undefined}
     href={link} target="_blank" rel="noopener noreferrer">
     <WhatsappLogo weight="regular" aria-hidden="true" size={compact?28:24}/>{children}
@@ -121,7 +124,7 @@ function Quantity({qty,setQty}){
     </div>
   </div>;
 }
-function Product({id,choice,setChoice,qty,setQty}){
+function Product({id,choice,setChoice,qty,setQty,shipping}){
   const item=products[id];
   const photo=item.pictures?.[item.options.indexOf(choice)] || item.image;
   return <article className="product">
@@ -138,6 +141,7 @@ function Product({id,choice,setChoice,qty,setQty}){
           {choice===option && <CheckCircle size={20} weight="fill"/>}{option}</button>)}</div>
       </fieldset>}
       <Quantity qty={qty} setQty={setQty}/>
+      <Shipping {...shipping}/>
       <Whats id={id} choice={choice} qty={qty}>Pedir pelo WhatsApp</Whats>
     </div>
   </article>;
@@ -172,13 +176,17 @@ export function App(){
     backRoute.current=false;
   },[id]);
   const back=()=>history.state?.previous?history.back():location.hash='inicio';
+  return <Page key={products[id]?id:'catalog'} {...{id,choice,qty,back,patch}}/>;
+}
+function Page({id,choice,qty,back,patch}){
+  const shipping=useShipping(id,choice,qty);
   const home=id==='inicio'||id==='galeria';
-  return <>
+  return <Delivery.Provider value={shipping.delivery}>
     <Header {...{id,back,choice,qty}}/>
     {home?<Home/>:<main className="inside wrap">
       <button className="return" onClick={back}><ArrowLeft size={19}/>Voltar</button>
-      {id==='empresas'?<Companies/>:<Product key={id} {...{id,qty,choice}} setChoice={choice=>patch({choice})} setQty={qty=>patch({qty})}/>}
+      {id==='empresas'?<Companies/>:<Product {...{id,qty,choice,shipping}} setChoice={choice=>patch({choice})} setQty={qty=>patch({qty})}/>}
     </main>}
     <footer><a href="#inicio">Lellume</a><Whats id={id} choice={choice} qty={qty}>(33) 99711-1363</Whats></footer>
-  </>;
+  </Delivery.Provider>;
 }

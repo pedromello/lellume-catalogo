@@ -71,7 +71,7 @@ const messages = {
   galeria:'Vi a galeria e tenho uma ideia para outro item personalizado. Podemos conversar?',
   empresas:'Estou procurando um material personalizado para minha empresa. Posso contar o que preciso e pedir um orçamento?'
 };
-export function whatsapp(key, choice, count) {
+export function whatsapp(key, choice, count, delivery) {
   const product = products[key];
   let request=product?.request || messages[key];
   if(count && key==='imas'){
@@ -94,6 +94,7 @@ export function whatsapp(key, choice, count) {
     parts.push(count === null
       ? 'Ainda não decidi a quantidade. Você pode me ajudar com as opções e os valores?'
       : 'Você pode me informar o valor e o prazo de produção?');
+    if(delivery) parts.push(delivery);
   }
   return 'https://wa.me/'+phone+'?text='+encodeURIComponent(parts.join('\n'));
 }

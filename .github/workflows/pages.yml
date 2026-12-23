@@ -25,7 +25,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          VITE_FRETE_URL: ${{ vars.VITE_FRETE_URL }}
       - run: node --test tests/*.test.mjs
+      - run: php tests/frete.php
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist/client

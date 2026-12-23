@@ -87,6 +87,30 @@ legend,.quantity label{font-size:clamp(18px,4.85vw,23px);font-weight:585;padding
 .quantity{margin:20px 0}
 .quantity label{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
 .quantity small{font:600 14px "Nunito Variable",sans-serif;color:#705e72}
+.shipping{margin:20px 0}
+.shipping>label{display:flex;align-items:center;gap:7px;color:var(--purple);font:585 clamp(18px,4.85vw,23px)/1.15 var(--head)}
+.cepRow{display:grid;grid-template-columns:1fr auto;gap:9px;margin-top:10px}
+.cepRow input,.cepRow button,.offers label{border-radius:13px;min-height:47px;font-weight:800}
+.cepRow input{border:1.5px solid #d8cfdb;min-width:0;width:100%;color:inherit;letter-spacing:.025em;padding:0 14px}
+.cepRow input::placeholder{font-weight:600;color:#705e72;letter-spacing:0}
+.cepRow input[aria-invalid=true]{border-color:#a92749}
+.cepRow button{padding:0 clamp(14px,5vw,28px);border:1.5px solid var(--purple);background:#faf5fe}
+.cepRow button:disabled{cursor:progress}
+.cepRow button:hover{background:var(--lav)}
+#freightInfo p{margin-top:9px;font-size:14px;line-height:1.35}
+.shipping:has([aria-invalid=true]) #freightInfo{color:#a92749}
+.offers legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.offers label{display:flex;align-items:center;gap:10px;margin-top:9px;border:1px solid var(--line);padding:11px 13px;cursor:pointer;line-height:1.2}
+.offers label:has(:checked){background:#faf5fe;border-color:var(--purple)}
+.offers input{accent-color:var(--purple);margin:0;width:18px;height:18px;flex:none}
+.offers span{overflow-wrap:anywhere;min-width:0}
+.offers small{display:block;font-weight:650;margin-top:4px}
+.offers strong{margin-left:auto;white-space:nowrap;color:var(--purple)}
+@media(min-width:480px){
+ .offers:has(label:nth-of-type(2):last-child){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .offers:has(label:nth-of-type(2):last-child) label{display:grid;grid-template-columns:18px 1fr;gap:4px 10px}
+ .offers:has(label:nth-of-type(2):last-child) strong{grid-column:2;margin:0;font-size:18px}
+}
 .stepper{justify-content:space-between;padding:1px 3px}
 .stepper:focus-within{border-color:var(--purple)}
 .stepper input{width:100%;min-width:0;height:44px;text-align:center;font-size:18px;font-weight:800;color:var(--ink)}

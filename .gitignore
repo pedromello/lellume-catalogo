@@ -2,6 +2,10 @@
 /dist/
 /.vercel/
 /.env*
+/frete/lellume-private/
+**/lellume-private/
+**/oauth.json
+**/frete.json
 /qa/
 /AGENTS.md
 /design-qa.md

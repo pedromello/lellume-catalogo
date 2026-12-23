@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import table from "./src/tarifas.json";
 
 export default defineConfig({
   base: "./",
@@ -16,5 +17,10 @@ export default defineConfig({
       clientFiles: ["./src/main.jsx"],
     },
   },
-  plugins: [react()],
+  plugins: [react(), {
+    name: "data-tabela-frete",
+    transformIndexHtml() {
+      return [{tag:"meta",attrs:{name:"lellume-tabela-frete",content:table.date},injectTo:"head"}];
+    },
+  }],
 });

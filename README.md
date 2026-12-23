@@ -14,6 +14,10 @@ Execute `npm run build` e depois `node --test tests/*.test.mjs`. A cada envio à
 
 Para gerar uma versão portátil com as fotos, fontes e código incorporados, execute `node scripts/standalone.mjs` após a compilação. Abra o arquivo `Lellume.html` no navegador. O WhatsApp precisa de internet.
 
+## Frete dos ímãs
+
+O catálogo calcula estimativas de PAC e SEDEX com as tabelas do Melhor Envio, diretamente no navegador. O CEP não sai do navegador durante a estimativa. A modalidade escolhida e o CEP aparecem no texto do WhatsApp. Uma integração PHP opcional substitui a tabela quando houver uma hospedagem própria. Consulte o [guia de atualização e testes](frete/README.md).
+
 ## Conteúdo
 
 Edite o número e os textos em src/catalog.js. O rodapé de src/App.jsx mostra o telefone formatado. Pré-seleções são exemplos de orçamento e não garantem preços, prazos ou disponibilidade. O cliente revisa e envia a mensagem no WhatsApp. Fotos e artes são anexadas manualmente na conversa.
